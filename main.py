@@ -1,3 +1,5 @@
+"""One Line: The Fridge at Midnight — make.fun entry writer."""
+
 import os
 
 ENTRY = (
@@ -7,13 +9,13 @@ ENTRY = (
 )
 
 
-def main():
-    # Gate: the judged text must be 1-280 characters, one sentence.
+def main() -> None:
     assert 1 <= len(ENTRY) <= 280, len(ENTRY)
-    print(len(ENTRY))
+    assert ENTRY.endswith(".") and ENTRY.count(".") == 1, "exactly one sentence"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
+    print(len(ENTRY))
 
 
 if __name__ == "__main__":
